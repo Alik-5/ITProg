@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль Пользователя - Bitaro LLC</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <span class="logo-icon">⚡</span>
+                <span>Bitaro LLC</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html#home" class="nav-link">Главная</a>
+                <a href="index.html#services" class="nav-link">Услуги</a>
+                <a href="index.html#pricing" class="nav-link">Цены</a>
+                <a href="index.html#contact" class="nav-link">Контакты</a>
+                <a href="profile.html" class="nav-link btn-profile active">Профиль</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Section -->
+    <section class="profile-section">
+        <div class="profile-container">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <span id="avatarInitial">П</span>
+                </div>
+                <div class="profile-info">
+                    <h1 id="profileName">Пользователь</h1>
+                    <p id="profileEmail">user@example.com</p>
+                </div>
+            </div>
+
+            <!-- Profile Tabs -->
+            <div class="profile-tabs">
+                <button class="tab-button active" onclick="switchTab('overview')">Обзор</button>
+                <button class="tab-button" onclick="switchTab('purchases')">История Покупок</button>
+                <button class="tab-button" onclick="switchTab('settings')">Настройки</button>
+            </div>
+
+            <!-- Overview Tab -->
+            <div id="overview" class="tab-content active">
+                <h2>Обзор Аккаунта</h2>
+                <div class="overview-grid">
+                    <div class="overview-card">
+                        <div class="overview-icon">📦</div>
+                        <div>
+                            <h4>Активные услуги</h4>
+                            <p class="overview-value" id="activeServices">0</p>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="overview-icon">💰</div>
+                        <div>
+                            <h4>Всего потрачено</h4>
+                            <p class="overview-value" id="totalSpent">₽0</p>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="overview-icon">📅</div>
+                        <div>
+                            <h4>Участник с</h4>
+                            <p class="overview-value" id="memberSince">2026</p>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="overview-icon">⭐</div>
+                        <div>
+                            <h4>Уровень</h4>
+                            <p class="overview-value" id="userTier">Стандартный</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Purchase History Tab -->
+            <div id="purchases" class="tab-content">
+                <h2>История Покупок</h2>
+                <div class="purchases-container">
+                    <div id="purchasesList" class="purchases-list">
+                        <div class="empty-state">
+                            <div class="empty-icon">📭</div>
+                            <p>Нет покупок. <a href="index.html#pricing">Просмотреть услуги</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="settings" class="tab-content">
+                <h2>Настройки Аккаунта</h2>
+                <div class="settings-form">
+                    <div class="form-group">
+                        <label for="settingsName">Полное имя</label>
+                        <input type="text" id="settingsName">
+                    </div>
+                    <div class="form-group">
+                        <label for="settingsEmail">Email</label>
+                        <input type="email" id="settingsEmail">
+                    </div>
+                    <div class="form-group">
+                        <label for="settingsPhone">Телефон</label>
+                        <input type="tel" id="settingsPhone">
+                    </div>
+                    <div class="form-group">
+                        <label for="settingsCompany">Компания</label>
+                        <input type="text" id="settingsCompany">
+                    </div>
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="emailNotifications" checked>
+                        <label for="emailNotifications">Получать уведомления о новых предложениях</label>
+                    </div>
+                    <button class="btn btn-primary" onclick="saveSettings()">Сохранить</button>
+                </div>
+
+                <div class="danger-zone">
+                    <h3>Опасная зона</h3>
+                    <p>Удалить все локальные данные из этого браузера</p>
+                    <button class="btn btn-danger" onclick="clearData()">Удалить данные</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Bitaro LLC. Все права защищены.</p>
+            <div class="footer-links">
+                <a href="#home">Политика Конфиденциальности</a>
+                <a href="#home">Условия Обслуживания</a>
+                <a href="#home">Карта Сайта</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

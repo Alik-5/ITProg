@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitaro LLC - Профессиональные IT Решения</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <span class="logo-icon">⚡</span>
+                <span>Bitaro LLC</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active">Главная</a>
+                <a href="#services" class="nav-link">Услуги</a>
+                <a href="#contact" class="nav-link">Контакты</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Профессиональные IT Решения для Вашего Бизнеса</h1>
+            <p class="hero-subtitle">Предоставляем передовые технологические услуги, адаптированные под Ваши потребности</p>
+        </div>
+        <div class="hero-animation">
+            <div class="floating-cube"></div>
+            <div class="floating-sphere"></div>
+            <div class="floating-pyramid"></div>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="section-header">
+            <h2>Наши Услуги</h2>
+            <p>Выберите из нашего полного спектра IT решений</p>
+        </div>
+
+        <div class="services-grid">
+            <!-- Service 1: Domain Registration -->
+            <div class="service-card">
+                <div class="service-icon">🌐</div>
+                <h3>Регистрация Доменов и DNS</h3>
+                <p>Методическое руководство по регистрации доменных имен и настройке DNS для оптимальной производительности.</p>
+                <div class="service-price">₽9,900</div>
+                <button class="btn btn-buy" onclick="buyService('Регистрация Доменов и DNS', 9900)">Купить</button>
+            </div>
+
+            <!-- Service 2: Web Hosting & Infrastructure -->
+            <div class="service-card">
+                <div class="service-icon">🖥️</div>
+                <h3>Размещение и Инфраструктура</h3>
+                <p>Методическое руководство по размещению веб-сайтов и развертыванию серверной инфраструктуры.</p>
+                <div class="service-price">₽12,500</div>
+                <button class="btn btn-buy" onclick="buyService('Размещение и Инфраструктура', 12500)">Купить</button>
+            </div>
+
+            <!-- Service 3: QA Testing -->
+            <div class="service-card">
+                <div class="service-icon">🧪</div>
+                <h3>QA Тестирование Веб-приложений</h3>
+                <p>Методический чек-лист по QA тестированию веб приложений для обеспечения высокого качества.</p>
+                <div class="service-price">₽15,900</div>
+                <button class="btn btn-buy" onclick="buyService('QA Тестирование Веб-приложений', 15900)">Купить</button>
+            </div>
+
+            <!-- Service 4: Cloud Migration -->
+            <div class="service-card">
+                <div class="service-icon">☁️</div>
+                <h3>Миграция в Облако</h3>
+                <p>Методическое руководство по миграции IT-инфраструктуры в облачную среду безопасно и эффективно.</p>
+                <div class="service-price">₽26,500</div>
+                <button class="btn btn-buy" onclick="buyService('Миграция в Облако', 26500)">Купить</button>
+            </div>
+
+            <!-- Service 5: SSL & Security -->
+            <div class="service-card">
+                <div class="service-icon">🔐</div>
+                <h3>SSL Сертификаты и Безопасность</h3>
+                <p>Методическое руководство по применению SSL-сертификатов и обеспечению базовой безопасности веб-ресурсов.</p>
+                <div class="service-price">₽11,900</div>
+                <button class="btn btn-buy" onclick="buyService('SSL Сертификаты и Безопасность', 11900)">Купить</button>
+            </div>
+
+            <!-- Service 6: DevOps & CI/CD -->
+            <div class="service-card">
+                <div class="service-icon">⚙️</div>
+                <h3>DevOps и CI/CD</h3>
+                <p>Методическое руководство по базовой настройке процессов DevOps и CI/CD для автоматизации.</p>
+                <div class="service-price">₽18,900</div>
+                <button class="btn btn-buy" onclick="buyService('DevOps и CI/CD', 18900)">Купить</button>
+            </div>
+
+            <!-- Service 7: Performance Optimization -->
+            <div class="service-card">
+                <div class="service-icon">⚡</div>
+                <h3>Оптимизация Производительности</h3>
+                <p>Методическое руководство по оптимизации производительности веб-сайтов для быстрой загрузки.</p>
+                <div class="service-price">₽14,900</div>
+                <button class="btn btn-buy" onclick="buyService('Оптимизация Производительности', 14900)">Купить</button>
+            </div>
+
+            <!-- Service 8: IT Documentation -->
+            <div class="service-card">
+                <div class="service-icon">📋</div>
+                <h3>IT Документация и Передача</h3>
+                <p>Методическое руководство по ведению IT-документации и передаче результатов проекта заказчику.</p>
+                <div class="service-price">₽13,900</div>
+                <button class="btn btn-buy" onclick="buyService('IT Документация и Передача', 13900)">Купить</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="section-header">
+            <h2>Свяжитесь с Нами</h2>
+            <p>Есть вопросы? Мы здесь, чтобы помочь</p>
+        </div>
+        <div class="contact-content">
+            <div class="contact-info">
+                <div class="info-item">
+                    <span class="icon">📧</span>
+                    <div>
+                        <h4>Email</h4>
+                        <p>info@bitaro.com</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <span class="icon">📞</span>
+                    <div>
+                        <h4>Телефон</h4>
+                        <p>+7 (999) 123-45-67</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <span class="icon">📍</span>
+                    <div>
+                        <h4>Адрес</h4>
+                        <p>ул. Технологическая, 123, Москва, РФ 119991</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Bitaro LLC. Все права защищены.</p>
+            <div class="footer-links">
+                <a href="#home">Политика Конфиденциальности</a>
+                <a href="#home">Условия Обслуживания</a>
+                <a href="#home">Карта Сайта</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Buy Modal -->
+    <div id="buyModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Покупить услугу</h2>
+            <div class="modal-body">
+                <p>Услуга: <strong id="modalService"></strong></p>
+                <p>Цена: <strong id="modalPrice"></strong></p>
+                <form id="buyForm">
+                    <div class="form-group">
+                        <label for="userName">Полное имя *</label>
+                        <input type="text" id="userName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userEmail">Email *</label>
+                        <input type="email" id="userEmail" required>
+                    </div>
+                    <button type="button" class="btn btn-buy" onclick="processBuyRequest()">Продолжить</button>
+                </form>
+                <p class="modal-note">
+                    💡 После нажатия кнопки "Продолжить" вы получите письмо с подтверждением и будете перенаправлены на страницу оплаты.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content success-modal">
+            <span class="close">&times;</span>
+            <div class="success-animation">
+                <div class="checkmark"></div>
+            </div>
+            <h2>Спасибо за заказ!</h2>
+            <p>Проверьте вашу электронную почту на наличие деталей заказа:</p>
+            <p style="font-weight: bold; color: #00d4ff;" id="successEmail"></p>
+            <button class="btn btn-primary" onclick="closeSuccessModal()">Готово</button>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
