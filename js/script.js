@@ -1,6 +1,7 @@
 // ==================== GLOBAL VARIABLES ====================
 let currentBuyService = '';
 let currentBuyPrice = 0;
+let currentBuyPdf = '';
 
 // ==================== CONFIGURATION ====================
 // Replace this with your real payment link.
@@ -12,7 +13,6 @@ const PAYMENT_REDIRECT_URL = '[INSERT_YOUR_PAYMENT_LINK_HERE]';
 // https://your-domain.com/payment-cancel.html
 
 const PENDING_ORDER_STORAGE_KEY = 'bitaro_pending_order';
-const LAST_EMAILED_ORDER_STORAGE_KEY = 'bitaro_last_emailed_order_id';
 
 // ==================== INITIALIZATION ====================
 document.addEventListener('DOMContentLoaded', function () {
@@ -52,9 +52,10 @@ function initializeNavigation() {
 }
 
 // ==================== BUY SERVICE FUNCTIONALITY ====================
-function buyService(serviceName, price) {
+function buyService(serviceName, price, pdfFile) {
     currentBuyService = serviceName;
     currentBuyPrice = price;
+    currentBuyPdf = pdfFile;
 
     document.getElementById('modalService').textContent = serviceName;
     document.getElementById('modalPrice').textContent = 'RUB ' + price.toLocaleString('ru-RU');
@@ -101,10 +102,10 @@ function processBuyRequest() {
     const orderData = {
         orderId: createOrderId(),
         name: userName,
-        to: userEmail,
-        subject: `Order confirmation - ${currentBuyService}`,
+        email: userEmail,
         service: currentBuyService,
         price: currentBuyPrice,
+        pdfFile: currentBuyPdf,
         date: new Date().toLocaleDateString('ru-RU')
     };
 
@@ -118,35 +119,6 @@ function processBuyRequest() {
     }
 }
 
-async function sendConfirmationEmail(orderData) {
-    const response = await fetch('/api/send-email', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(orderData)
-    });
-
-    let result = {};
-
-    try {
-        result = await response.json();
-    } catch (error) {
-        console.error('Email response parse failed:', error);
-    }
-
-    if (!response.ok) {
-        return {
-            ok: false,
-            error: result.error || 'The email service rejected the request.'
-        };
-    }
-
-    return {
-        ok: true,
-        data: result
-    };
-}
 
 function savePendingOrder(orderData) {
     sessionStorage.setItem(PENDING_ORDER_STORAGE_KEY, JSON.stringify(orderData));
@@ -190,66 +162,40 @@ async function handlePaymentSuccessPage() {
     const orderData = loadPendingOrder();
     const titleElement = document.getElementById('paymentStatusTitle');
     const textElement = document.getElementById('paymentStatusText');
-    const emailElement = document.getElementById('paymentStatusEmail');
+    const pdfViewerElement = document.getElementById('pdfViewer');
+    const pdfDownloadBtn = document.getElementById('pdfDownloadBtn');
 
     if (!orderData) {
         setPaymentStatus(
             titleElement,
             textElement,
-            emailElement,
             'Payment confirmed, but no pending order was found.',
-            'The payment succeeded, but this browser does not have the original order details anymore. Start a new order if you need the email to be sent again.'
+            'The payment succeeded, but this browser does not have the original order details anymore. Start a new order if you need to access your document again.'
         );
-        return;
-    }
-
-    if (localStorage.getItem(LAST_EMAILED_ORDER_STORAGE_KEY) === orderData.orderId) {
-        setPaymentStatus(
-            titleElement,
-            textElement,
-            emailElement,
-            'Payment confirmed.',
-            'Your confirmation email has already been sent for this order.',
-            orderData.to
-        );
-        clearPendingOrder();
         return;
     }
 
     setPaymentStatus(
         titleElement,
         textElement,
-        emailElement,
-        'Payment succeeded.',
-        'We are sending your confirmation email now...',
-        orderData.to
+        'Payment succeeded!',
+        `Thank you for purchasing "${orderData.service}". Your document is ready below.`
     );
 
-    const emailResult = await sendConfirmationEmail(orderData);
-
-    if (!emailResult.ok) {
-        setPaymentStatus(
-            titleElement,
-            textElement,
-            emailElement,
-            'Payment succeeded, but the email could not be sent.',
-            emailResult.error || 'Please contact support and we will help you manually.',
-            orderData.to
-        );
-        return;
+    // Setup PDF viewer and download button
+    if (pdfViewerElement && pdfDownloadBtn) {
+        const pdfPath = `pdfs/${orderData.pdfFile}`;
+        
+        // Set up PDF viewer (embedded)
+        pdfViewerElement.innerHTML = `<iframe src="${pdfPath}" style="width: 100%; height: 600px; border: 1px solid #ddd; border-radius: 8px;"></iframe>`;
+        
+        // Set up download button
+        pdfDownloadBtn.href = pdfPath;
+        pdfDownloadBtn.download = orderData.pdfFile;
+        pdfDownloadBtn.style.display = 'block';
     }
 
-    localStorage.setItem(LAST_EMAILED_ORDER_STORAGE_KEY, orderData.orderId);
     clearPendingOrder();
-
-    setPaymentStatus(
-        titleElement,
-        textElement,
-        emailElement,
-        'Payment succeeded.',
-        'Your confirmation email has been sent successfully.',
-        orderData.to
-    );
 }
 
 function handlePaymentCancelPage() {
@@ -257,28 +203,22 @@ function handlePaymentCancelPage() {
 
     const titleElement = document.getElementById('paymentStatusTitle');
     const textElement = document.getElementById('paymentStatusText');
-    const emailElement = document.getElementById('paymentStatusEmail');
 
     setPaymentStatus(
         titleElement,
         textElement,
-        emailElement,
         'Payment was not completed.',
-        'No email was sent because the payment was cancelled or failed.'
+        'Your payment was rejected, cancelled, or failed. You can try again or contact support if you have questions.'
     );
 }
 
-function setPaymentStatus(titleElement, textElement, emailElement, title, text, email) {
+function setPaymentStatus(titleElement, textElement, title, text) {
     if (titleElement) {
         titleElement.textContent = title;
     }
 
     if (textElement) {
         textElement.textContent = text;
-    }
-
-    if (emailElement) {
-        emailElement.textContent = email || '';
     }
 }
 

@@ -1,8 +1,6 @@
 const express = require('express');
 const path = require('path');
 
-const sendEmailHandler = require('./api/send-email');
-
 const app = express();
 const PORT = Number(process.env.PORT) || 10000;
 const HOST = '0.0.0.0';
@@ -31,8 +29,6 @@ app.get('/healthz', (req, res) => {
         timestamp: new Date().toISOString()
     });
 });
-
-app.all('/api/send-email', (req, res) => sendEmailHandler(req, res));
 
 app.use(express.static(ROOT_DIR, {
     extensions: ['html']

@@ -29,11 +29,19 @@
     <section class="profile-section">
         <div class="profile-container">
             <div class="overview-card status-card" style="padding: 40px;">
-                <div class="overview-icon">OK</div>
+                <div class="overview-icon">✓</div>
                 <div>
                     <h1 id="paymentStatusTitle">Payment succeeded.</h1>
-                    <p id="paymentStatusText">We are sending your confirmation email now...</p>
-                    <p id="paymentStatusEmail" style="font-weight: bold; color: #00d4ff;"></p>
+                    <p id="paymentStatusText">We are processing your order...</p>
+                    
+                    <div id="pdfViewer" style="margin: 30px 0;"></div>
+                    
+                    <div style="margin: 20px 0;">
+                        <a id="pdfDownloadBtn" href="#" style="display: none;" class="btn btn-primary">
+                            📥 Download Document
+                        </a>
+                    </div>
+                    
                     <p><a href="index.html" class="btn btn-primary">Back to website</a></p>
                 </div>
             </div>
