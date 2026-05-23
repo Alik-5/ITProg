@@ -5,7 +5,7 @@ let currentBuyPdf = '';
 
 // ==================== CONFIGURATION ====================
 // Replace this with your real payment link.
-const PAYMENT_REDIRECT_URL = '[INSERT_YOUR_PAYMENT_LINK_HERE]';
+const PAYMENT_REDIRECT_URL = 'http://localhost:10000/payment-success';
 
 // Configure your payment provider to redirect successful payments to:
 // https://your-domain.com/payment-success.html
@@ -121,11 +121,11 @@ function processBuyRequest() {
 
 
 function savePendingOrder(orderData) {
-    sessionStorage.setItem(PENDING_ORDER_STORAGE_KEY, JSON.stringify(orderData));
+    localStorage.setItem(PENDING_ORDER_STORAGE_KEY, JSON.stringify(orderData));
 }
 
 function loadPendingOrder() {
-    const rawValue = sessionStorage.getItem(PENDING_ORDER_STORAGE_KEY);
+    const rawValue = localStorage.getItem(PENDING_ORDER_STORAGE_KEY);
     if (!rawValue) {
         return null;
     }
@@ -139,7 +139,7 @@ function loadPendingOrder() {
 }
 
 function clearPendingOrder() {
-    sessionStorage.removeItem(PENDING_ORDER_STORAGE_KEY);
+    localStorage.removeItem(PENDING_ORDER_STORAGE_KEY);
 }
 
 function createOrderId() {
