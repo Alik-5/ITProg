@@ -5,7 +5,7 @@ let currentBuyPdf = '';
 
 // ==================== CONFIGURATION ====================
 // Replace this with your real payment link.
-const PAYMENT_REDIRECT_URL = 'http://localhost:10000/payment-success';
+const PAYMENT_REDIRECT_URL = '/payment-success.html';
 
 // Configure your payment provider to redirect successful payments to:
 // https://your-domain.com/payment-success.html
